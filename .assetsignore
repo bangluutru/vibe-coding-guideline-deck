@@ -1,0 +1,8 @@
+.git
+.gitignore
+.assetsignore
+.DS_Store
+.cloudflare
+README.md
+package.json
+cloudflare.config.ts

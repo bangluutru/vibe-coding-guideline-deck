@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>85 Vibe Coding Terms — Designer &amp; Programmer Guideline Deck</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/deck.css">
+  <link rel="stylesheet" href="styles/demos.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="deck-chrome">
+      <div class="chrome-left">
+        <button type="button" id="btn-home" class="brand-btn" aria-label="Về trang bìa">
+          <span class="brand-mark" aria-hidden="true">85</span>
+          <span class="brand-text">Vibe Coding <span class="brand-sub">Guideline</span></span>
+        </button>
+        <span id="chrome-chapter-pill" class="chapter-pill">Overview</span>
+      </div>
+
+      <div class="chrome-center" role="group" aria-label="Lọc góc nhìn vai trò">
+        <button type="button" class="role-pill is-active" data-role="all">All</button>
+        <button type="button" class="role-pill" data-role="designer">Designer</button>
+        <button type="button" class="role-pill" data-role="dev">Programmer</button>
+      </div>
+
+      <div class="chrome-right">
+        <span id="slide-counter" class="slide-counter" aria-live="polite">01 / 96</span>
+        <button type="button" id="btn-cmd" class="chrome-btn" title="Tìm kiếm nhanh (Cmd/Ctrl+K hoặc /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="btn-label">Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" id="btn-grid" class="chrome-btn" title="Tổng quan 96 slides (G)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="btn-label">Grid</span>
+        </button>
+        <button type="button" id="btn-fullscreen" class="chrome-btn chrome-btn--icon" title="Toàn màn hình (F)" aria-label="Toàn màn hình">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button type="button" id="btn-print" class="chrome-btn chrome-btn--icon" title="In hoặc xuất PDF (Landscape)" aria-label="In hoặc xuất PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button type="button" id="btn-theme" class="chrome-btn chrome-btn--icon theme-toggle-btn" title="Chuyển giao diện Sáng / Tối (T)">
+          <span class="theme-option theme-option--to-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="visually-hidden">Chuyển sang giao diện sáng</span>
+          </span>
+          <span class="theme-option theme-option--to-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span class="visually-hidden">Chuyển sang giao diện tối</span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main id="slide-stage" class="slide-stage" tabindex="-1" aria-live="polite"></main>
+
+    <footer class="deck-footer">
+      <div class="footer-nav">
+        <button type="button" id="btn-prev" class="nav-btn" aria-label="Slide trước">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Prev</span>
+        </button>
+        <button type="button" id="btn-next" class="nav-btn nav-btn--primary" aria-label="Slide tiếp theo">
+          <span>Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="footer-progress-wrap">
+        <div id="chapter-progress" class="chapter-progress" role="navigation" aria-label="Tiến độ theo chương"></div>
+        <div class="footer-meta">
+          <span id="footer-breadcrumb" class="footer-breadcrumb">01 · Cover</span>
+          <span class="footer-hints">←/→ Chuyển slide · ⌘K Tìm nhanh · G Lưới 96 slides · T Đổi theme</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="cmd-dialog" class="modal-dialog modal-dialog--cmd" closedby="any" aria-labelledby="cmd-title">
+    <div class="modal-header">
+      <h2 id="cmd-title" class="visually-hidden">Tìm kiếm nhanh 85 thuật ngữ và 96 slides</h2>
+      <div class="cmd-input-row">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="search" placeholder="Tìm thuật ngữ (vd: Bento, Glass, FLIP, Debounce, Cuộn...)" autocomplete="off" autofocus>
+        <button type="button" id="cmd-close" class="icon-close-btn" aria-label="Đóng tìm kiếm">Esc</button>
+      </div>
+    </div>
+    <ul id="cmd-results" class="cmd-results" role="listbox" aria-label="Kết quả tìm kiếm"></ul>
+  </dialog>
+
+  <dialog id="grid-dialog" class="modal-dialog modal-dialog--grid" closedby="any" aria-labelledby="grid-title">
+    <div class="modal-header grid-modal-header">
+      <div>
+        <h2 id="grid-title" class="modal-title">Tổng quan Slide Deck (96 Slides · 85 Thuật ngữ)</h2>
+        <p class="modal-subtitle">Chọn chương hoặc bấm trực tiếp vào slide bất kỳ để nhảy tới.</p>
+      </div>
+      <button type="button" id="grid-close" class="icon-close-btn" aria-label="Đóng tổng quan">✕</button>
+    </div>
+    <div id="grid-filters" class="grid-filters"></div>
+    <div id="grid-cards" class="grid-cards"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <section id="print-deck" class="print-only" aria-hidden="true"></section>
+
+  <script defer src="data/categories.js"></script>
+  <script defer src="data/terms-part1.js"></script>
+  <script defer src="data/terms-part2.js"></script>
+  <script defer src="data/terms-part3.js"></script>
+  <script defer src="data/terms-part4.js"></script>
+  <script defer src="scripts/demos.js"></script>
+  <script defer src="scripts/app.js"></script>
+</body>
+</html>

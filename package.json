@@ -1,0 +1,9 @@
+{
+  "name": "vibe-coding-guideline-deck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy .",
+    "deploy:dry-run": "cf deploy . --dry-run"
+  }
+}
