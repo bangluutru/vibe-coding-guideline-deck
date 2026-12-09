@@ -60,6 +60,9 @@
   var btnFullscreen = document.getElementById("btn-fullscreen");
   var btnPrint = document.getElementById("btn-print");
   var btnTheme = document.getElementById("btn-theme");
+  var btnStyleBadge = document.getElementById("btn-style-badge");
+  var btnAmbient = document.getElementById("btn-ambient");
+  var liquidBackdrop = document.getElementById("liquid-backdrop");
   var toastEl = document.getElementById("toast");
   var printDeckEl = document.getElementById("print-deck");
 
@@ -270,6 +273,7 @@
 
     stage.innerHTML = "";
     var card = el("article", { class: "slide-card", "data-role-filter": roleFilter });
+    card.appendChild(el("div", { class: "glass-specular-layer", "aria-hidden": "true" }));
 
     if (s.type === "cover") buildCoverSlide(card);
     else if (s.type === "index") buildIndexSlide(card);
@@ -283,7 +287,13 @@
   /* ===== Slide Builders ===== */
   function buildCoverSlide(card) {
     card.classList.add("cover-slide");
-    card.appendChild(el("div", { class: "cover-kicker" }, "DESIGNER × PROGRAMMER INTERACTIVE GUIDELINE · 96 SLIDES"));
+
+    var topRow = el("div", { class: "cover-top-row" });
+    topRow.appendChild(el("div", { class: "cover-kicker" }, "DESIGNER × PROGRAMMER INTERACTIVE GUIDELINE · 96 SLIDES"));
+    var sigBtn = el("button", { type: "button", class: "cover-kicker", style: "cursor:pointer;color:var(--text-primary)" }, "✦ Crafted in Style #20: Liquid Glass →");
+    sigBtn.addEventListener("click", function () { goToTerm("liquid-glass"); });
+    topRow.appendChild(sigBtn);
+    card.appendChild(topRow);
 
     var hero = el("div", { class: "cover-hero" });
     var left = el("div", null);
@@ -292,42 +302,90 @@
     h1.appendChild(el("span", { class: "cover-title-gradient" }, "Vibe Coding"));
     h1.appendChild(document.createTextNode(" Terms Worth Knowing"));
     left.appendChild(h1);
-    left.appendChild(el("p", { class: "cover-quote" }, "“Stop asking AI to 'make it look better.' Learn the vocabulary — your prompts, Figma handoffs, and frontend code will get dramatically better.”"));
+    left.appendChild(el("p", { class: "cover-quote" }, "“Stop asking AI to 'make it look better.' Learn the vocabulary — your prompts, Figma specs, and frontend code will feel effortlessly intentional.”"));
 
     var ctas = el("div", { class: "cover-cta-row" });
-    var startBtn = el("button", { type: "button", class: "btn-primary" }, "Bắt đầu học (Slide 02) →");
+    var startBtn = el("button", { type: "button", class: "btn-primary" }, "Khám phá Guideline (Slide 02) →");
     startBtn.addEventListener("click", function () { goToSlide(1); });
-    var gridBtn = el("button", { type: "button", class: "btn-secondary" }, "Xem lưới 96 slides (G)");
+    var gridBtn = el("button", { type: "button", class: "btn-secondary" }, "Lưới 96 slides (G)");
     gridBtn.addEventListener("click", openGridDialog);
-    var cmdBtn = el("button", { type: "button", class: "btn-secondary" }, "Tìm thuật ngữ (⌘K)");
+    var cmdBtn = el("button", { type: "button", class: "btn-secondary" }, "Tìm nhanh (⌘K)");
     cmdBtn.addEventListener("click", openCmdDialog);
     ctas.appendChild(startBtn); ctas.appendChild(gridBtn); ctas.appendChild(cmdBtn);
     left.appendChild(ctas);
 
-    var stats = el("div", { class: "cover-stats-grid" });
+    var miniStats = el("div", { class: "cover-mini-stats" });
     [
-      { n: "85", l: "Thuật ngữ UI/UX chuẩn ngành kèm demo chạy thật ngay trên slide" },
-      { n: "2×", l: "Góc nhìn song hành: Specs cho Designer & Code/Perf cho Programmer" },
-      { n: "85", l: "AI Vibe Coding Prompts tối ưu sẵn để copy dán vào Cursor / Antigravity" },
-      { n: "0", l: "Phụ thuộc thư viện ngoài — mở trực tiếp offline hoặc in ra PDF" }
-    ].forEach(function (st) {
-      var b = el("div", { class: "cover-stat-card" });
-      b.appendChild(el("div", { class: "cover-stat-num" }, st.n));
-      b.appendChild(el("div", { class: "cover-stat-label" }, st.l));
-      stats.appendChild(b);
+      { k: "85", v: "Live Sandboxes" },
+      { k: "2×", v: "Designer + Dev" },
+      { k: "85", v: "AI Prompts" },
+      { k: "Style #20", v: "Liquid Glass" }
+    ].forEach(function (ms) {
+      var chip = el("span", { class: "cover-mini-chip" });
+      chip.appendChild(el("strong", null, ms.k + " "));
+      chip.appendChild(document.createTextNode(ms.v));
+      miniStats.appendChild(chip);
     });
+    left.appendChild(miniStats);
 
-    hero.appendChild(left); hero.appendChild(stats);
+    /* Right: 3D Liquid Glass Prism Bezel with Draggable Refractive Lens */
+    var bezel = el("div", { class: "cover-prism-bezel" });
+    var heroImg = el("img", {
+      src: "assets/hero-prism.webp",
+      alt: "Tác phẩm điêu khắc 3D Liquid Glass Prism khúc xạ ánh sáng quang học",
+      width: "1248",
+      height: "832",
+      fetchpriority: "high",
+      class: "cover-prism-img"
+    });
+    var lens = el("div", { class: "cover-lens", role: "img", "aria-label": "Thấu kính Liquid Glass có thể kéo tương tác" }, "Drag Lens");
+    var cap = el("div", { class: "cover-prism-caption" });
+    cap.appendChild(el("span", null, "Optical Caustic Specimen · #20"));
+    cap.appendChild(el("span", null, "Kéo thấu kính để thử khúc xạ"));
+    bezel.appendChild(heroImg);
+    bezel.appendChild(lens);
+    bezel.appendChild(cap);
+
+    var ox = 0, oy = 0, dragging = false, sx = 0, sy = 0;
+    function lensDown(e) {
+      dragging = true;
+      sx = e.clientX - ox;
+      sy = e.clientY - oy;
+      if (lens.setPointerCapture) lens.setPointerCapture(e.pointerId);
+    }
+    function lensMove(e) {
+      if (!dragging) return;
+      ox = Math.max(-130, Math.min(130, e.clientX - sx));
+      oy = Math.max(-85, Math.min(85, e.clientY - sy));
+      lens.style.transform = "translate(calc(-50% + " + ox + "px), calc(-50% + " + oy + "px))";
+    }
+    function lensUp() { dragging = false; }
+    lens.addEventListener("pointerdown", lensDown);
+    lens.addEventListener("pointermove", lensMove);
+    lens.addEventListener("pointerup", lensUp);
+    lens.addEventListener("pointercancel", lensUp);
+    destroyCurrentDemo = function () {
+      lens.removeEventListener("pointerdown", lensDown);
+      lens.removeEventListener("pointermove", lensMove);
+      lens.removeEventListener("pointerup", lensUp);
+      lens.removeEventListener("pointercancel", lensUp);
+    };
+
+    hero.appendChild(left);
+    hero.appendChild(bezel);
     card.appendChild(hero);
 
     var strip = el("div", { class: "cover-chapters-strip" });
     CATEGORIES.forEach(function (cat) {
       var pill = el("button", { type: "button", class: "cover-ch-pill", style: "--cat-color:" + cat.accent });
-      var info = el("div", null);
+      if (cat.icon) {
+        pill.appendChild(el("img", { src: cat.icon, alt: "", width: "34", height: "34", class: "cover-ch-icon" }));
+      }
+      var info = el("div", { class: "cover-ch-info" });
       info.appendChild(el("span", { class: "cover-ch-name" }, cat.num + ". " + cat.title));
       info.appendChild(el("span", { class: "cover-ch-count" }, cat.viTitle));
       pill.appendChild(info);
-      pill.appendChild(el("span", { class: "cover-ch-count" }, String(cat.count)));
+      pill.appendChild(el("span", { class: "cover-ch-badge" }, String(cat.count)));
       pill.addEventListener("click", function () { goToSlide(chapterStartSlide[cat.id] - 1); });
       strip.appendChild(pill);
     });
@@ -359,11 +417,16 @@
     var map = el("div", { class: "chapter-map-grid" });
     CATEGORIES.forEach(function (cat) {
       var btn = el("button", { type: "button", class: "chapter-map-card", style: "--cat-color:" + cat.accent });
+      var headRow = el("div", { class: "chapter-map-head" });
       var top = el("div", null);
       top.appendChild(el("div", { class: "chapter-map-num" }, "CHƯƠNG " + cat.num + " · " + cat.count + " THUẬT NGỮ"));
       top.appendChild(el("div", { class: "chapter-map-title" }, cat.title));
       top.appendChild(el("div", { class: "chapter-map-vi" }, cat.viTitle));
-      btn.appendChild(top);
+      headRow.appendChild(top);
+      if (cat.icon) {
+        headRow.appendChild(el("img", { src: cat.icon, alt: "", width: "42", height: "42", loading: "lazy", class: "chapter-map-icon" }));
+      }
+      btn.appendChild(headRow);
       btn.appendChild(el("div", { class: "chapter-map-range" }, cat.slideRange + " →"));
       btn.addEventListener("click", function () { goToSlide(chapterStartSlide[cat.id] - 1); });
       map.appendChild(btn);
@@ -380,7 +443,13 @@
     left.appendChild(el("h1", { class: "slide-h1" }, cat.title));
     left.appendChild(el("p", { class: "slide-lead" }, cat.viTitle + " — " + cat.summaryVi));
     top.appendChild(left);
-    top.appendChild(el("div", { class: "divider-num" }, cat.num));
+    var pedestal = el("div", { class: "divider-emblem-pedestal" });
+    if (cat.icon) {
+      pedestal.appendChild(el("img", { src: cat.icon, alt: cat.title + " 3D Liquid Glass Emblem", width: "74", height: "74", class: "divider-emblem-img" }));
+    } else {
+      pedestal.appendChild(el("span", { style: "font-weight:800;font-size:24px" }, cat.num));
+    }
+    top.appendChild(pedestal);
     card.appendChild(top);
 
     var body = el("div", { class: "divider-body" });
@@ -425,7 +494,11 @@
     tg.appendChild(el("span", { class: "term-num-badge" }, "#" + String(t.num).padStart(2, "0") + " / 85"));
     tg.appendChild(el("h1", { class: "term-title" }, t.term));
     tg.appendChild(el("span", { class: "term-tagline" }, "— " + t.tagline));
-    var catBtn = el("button", { type: "button", class: "term-cat-link" }, cat.num + ". " + cat.title + " ↩");
+    var catBtn = el("button", { type: "button", class: "term-cat-link" });
+    if (cat.icon) {
+      catBtn.appendChild(el("img", { src: cat.icon, alt: "", width: "22", height: "22", class: "term-cat-icon" }));
+    }
+    catBtn.appendChild(document.createTextNode(cat.num + ". " + cat.title + " ↩"));
     catBtn.addEventListener("click", function () { goToSlide(chapterStartSlide[cat.id] - 1); });
     head.appendChild(tg); head.appendChild(catBtn);
     card.appendChild(head);
@@ -549,9 +622,15 @@
 
     var right = el("div", { class: "closing-card" });
     right.appendChild(el("h3", null, "Checklist bàn giao Designer ↔ Programmer"));
-    var ul = el("ul", { style: "margin:0 0 16px;padding-left:18px;display:grid;gap:8px;font-size:13px;line-height:1.5;color:var(--text-secondary)" });
+    var ul = el("ul", { style: "margin:0 0 10px;padding-left:18px;display:grid;gap:7px;font-size:12.5px;line-height:1.48;color:var(--text-secondary)" });
     (CLOSING.checklist || []).forEach(function (ck) { ul.appendChild(el("li", null, ck)); });
     right.appendChild(ul);
+    if (CLOSING.designManifesto) {
+      var mBox = el("div", { class: "manifesto-box" });
+      mBox.appendChild(el("strong", { style: "display:block;margin-bottom:3px;color:var(--text-primary)" }, "✦ Kiến trúc Liquid Glass (#20) đang chạy trên chính trang này:"));
+      mBox.appendChild(document.createTextNode(CLOSING.designManifesto));
+      right.appendChild(mBox);
+    }
     var actions = el("div", { class: "cover-cta-row" });
     var restartBtn = el("button", { type: "button", class: "btn-primary" }, "↺ Quay về Cover (Slide 01)");
     restartBtn.addEventListener("click", function () { goToSlide(0); });
@@ -716,6 +795,33 @@
   btnGrid.addEventListener("click", openGridDialog);
   btnPrint.addEventListener("click", triggerPrint);
   btnTheme.addEventListener("click", toggleTheme);
+
+  if (btnStyleBadge) {
+    btnStyleBadge.addEventListener("click", function () { goToTerm("liquid-glass"); });
+  }
+  if (btnAmbient && liquidBackdrop) {
+    btnAmbient.addEventListener("click", function () {
+      var paused = liquidBackdrop.classList.toggle("is-ambient-paused");
+      btnAmbient.classList.toggle("is-paused", paused);
+      var lbl = btnAmbient.querySelector(".btn-label");
+      if (lbl) lbl.textContent = paused ? "Play Light" : "Pause Light";
+    });
+  }
+
+  /* Cursor-reactive Specular Mask Reveal (interactive-content-reveal guidance) */
+  var stageRect = stage.getBoundingClientRect();
+  if (typeof ResizeObserver !== "undefined") {
+    var stageRO = new ResizeObserver(function () { stageRect = stage.getBoundingClientRect(); });
+    stageRO.observe(stage);
+  }
+  stage.addEventListener("pointermove", function (e) {
+    var card = stage.querySelector(".slide-card");
+    if (!card || !stageRect.width || !stageRect.height) return;
+    var x = ((e.clientX - stageRect.left) / stageRect.width) * 100;
+    var y = ((e.clientY - stageRect.top) / stageRect.height) * 100;
+    card.style.setProperty("--mouse-x", x.toFixed(1) + "%");
+    card.style.setProperty("--mouse-y", y.toFixed(1) + "%");
+  });
 
   btnFullscreen.addEventListener("click", function () {
     if (!document.fullscreenElement) {

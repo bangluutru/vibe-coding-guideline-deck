@@ -1,5 +1,17 @@
-/* Design Tokens & Color-Scheme Synchronization
-   Follows modern-web-guidance dark-mode-toggle pattern */
+/* Liquid Glass Optical Tokens & Color-Scheme Synchronization
+   Follows modern-web-guidance dark-mode-toggle & interactive-content-reveal */
+@property --gl-inner {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --gl-outer {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -13,24 +25,31 @@
   --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces */
-  --bg-app: light-dark(#f4f6fb, #08090e);
-  --bg-chrome: light-dark(rgba(255, 255, 255, 0.86), rgba(14, 17, 26, 0.84));
-  --bg-slide: light-dark(#ffffff, #0e111a);
-  --bg-surface: light-dark(#f8f9fc, #141826);
-  --bg-surface-2: light-dark(#eef1f7, #1b2134);
-  --bg-code: light-dark(#f1f4fa, #090c14);
-  --bg-prompt: light-dark(#f5f3ff, rgba(139, 92, 246, 0.09));
+  /* Atmospheric Spatial Canvas */
+  --bg-app: light-dark(#eef2fb, #05070e);
+  --bg-chrome: light-dark(rgba(255, 255, 255, 0.62), rgba(14, 18, 30, 0.56));
+  --bg-slide: light-dark(rgba(255, 255, 255, 0.68), rgba(15, 19, 32, 0.56));
+  --bg-surface: light-dark(rgba(255, 255, 255, 0.56), rgba(22, 28, 46, 0.48));
+  --bg-surface-2: light-dark(rgba(238, 242, 250, 0.72), rgba(30, 38, 60, 0.58));
+  --bg-code: light-dark(rgba(241, 245, 253, 0.85), rgba(7, 10, 18, 0.72));
+  --bg-prompt: light-dark(rgba(243, 240, 255, 0.72), rgba(139, 92, 246, 0.14));
+
+  /* Liquid Glass Optical Parameters */
+  --glass-blur: 24px;
+  --glass-sat: 190%;
+  --glass-rim-top: light-dark(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.36));
+  --glass-rim-left: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.16));
+  --glass-border-outer: light-dark(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.15));
 
   /* Ink */
-  --text-primary: light-dark(#101424, #f2f5fc);
-  --text-secondary: light-dark(#47516b, #a1adc8);
-  --text-muted: light-dark(#6c7793, #73809e);
+  --text-primary: light-dark(#0e1324, #f5f7ff);
+  --text-secondary: light-dark(#3b455f, #b4c0dc);
+  --text-muted: light-dark(#5f6b8a, #818eae);
 
   /* Borders & Hairlines */
-  --border-subtle: light-dark(rgba(16, 20, 36, 0.09), rgba(255, 255, 255, 0.09));
-  --border-strong: light-dark(rgba(16, 20, 36, 0.16), rgba(255, 255, 255, 0.17));
-  --border-prompt: light-dark(rgba(124, 58, 237, 0.25), rgba(167, 139, 250, 0.32));
+  --border-subtle: light-dark(rgba(16, 24, 48, 0.1), rgba(255, 255, 255, 0.12));
+  --border-strong: light-dark(rgba(16, 24, 48, 0.18), rgba(255, 255, 255, 0.24));
+  --border-prompt: light-dark(rgba(124, 58, 237, 0.28), rgba(167, 139, 250, 0.38));
 
   /* Brand & Category Accents */
   --accent-brand: light-dark(#5b46f6, #8b7bff);
@@ -51,20 +70,21 @@
 
   --slide-accent: var(--accent-brand);
 
-  /* Radii & Shadows */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* Concentric Radii & Optical Shadows */
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
   --shadow-slide: light-dark(
-    0 18px 50px -24px rgba(15, 23, 42, 0.16),
-    0 24px 70px -24px rgba(0, 0, 0, 0.72)
+    0 24px 64px -20px rgba(30, 41, 82, 0.2),
+    0 32px 84px -20px rgba(0, 0, 0, 0.82)
   );
   --shadow-card: light-dark(
-    0 4px 16px -6px rgba(15, 23, 42, 0.08),
-    0 10px 28px -12px rgba(0, 0, 0, 0.5)
+    0 8px 24px -8px rgba(30, 41, 82, 0.12),
+    0 14px 36px -12px rgba(0, 0, 0, 0.56)
   );
-  --ring-focus: 0 0 0 2px var(--bg-slide), 0 0 0 4px var(--slide-accent);
+  --ring-focus: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--slide-accent);
 }
 
 /* Two-state Theme Toggle Visibility (matches dark-mode-toggle guidance) */
@@ -74,21 +94,18 @@
   justify-content: center;
 }
 
-/* Default system dark -> show sun (switch to light) */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option--to-dark {
     display: none;
   }
 }
 
-/* Default system light -> show moon (switch to dark) */
 @media (prefers-color-scheme: light) {
   :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-option--to-light {
     display: none;
   }
 }
 
-/* Explicit overrides */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option--to-dark {
   display: none;
 }

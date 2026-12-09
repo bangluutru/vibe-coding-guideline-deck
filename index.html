@@ -10,18 +10,29 @@
       document.querySelector('meta[name="color-scheme"]').content = savedScheme ?? "light dark";
     } catch (e) {}
   </script>
-  <title>85 Vibe Coding Terms — Designer &amp; Programmer Guideline Deck</title>
+  <title>85 Vibe Coding Terms — Liquid Glass Edition · Designer &amp; Programmer Guideline</title>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/deck.css">
   <link rel="stylesheet" href="styles/demos.css">
 </head>
 <body>
+  <div id="liquid-backdrop" class="liquid-backdrop" aria-hidden="true">
+    <div class="liquid-caustic-prism"></div>
+    <div class="liquid-orb liquid-orb--1"></div>
+    <div class="liquid-orb liquid-orb--2"></div>
+    <div class="liquid-orb liquid-orb--3"></div>
+  </div>
+
   <div class="app-shell">
     <header class="deck-chrome">
       <div class="chrome-left">
         <button type="button" id="btn-home" class="brand-btn" aria-label="Về trang bìa">
           <span class="brand-mark" aria-hidden="true">85</span>
           <span class="brand-text">Vibe Coding <span class="brand-sub">Guideline</span></span>
+        </button>
+        <button type="button" id="btn-style-badge" class="style-signature-pill" title="Xem nguyên tắc Style #20: Liquid Glass (Slide 24)">
+          <span aria-hidden="true">✦</span>
+          <span>Style #20: Liquid Glass</span>
         </button>
         <span id="chrome-chapter-pill" class="chapter-pill">Overview</span>
       </div>
@@ -34,6 +45,10 @@
 
       <div class="chrome-right">
         <span id="slide-counter" class="slide-counter" aria-live="polite">01 / 96</span>
+        <button type="button" id="btn-ambient" class="chrome-btn" title="Tạm dừng hoặc phát ánh sáng nền chuyển động">
+          <span class="ambient-dot" aria-hidden="true"></span>
+          <span class="btn-label">Pause Light</span>
+        </button>
         <button type="button" id="btn-cmd" class="chrome-btn" title="Tìm kiếm nhanh (Cmd/Ctrl+K hoặc /)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="btn-label">Search</span>

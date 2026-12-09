@@ -6,6 +6,7 @@
     {
       id: "visual-styles",
       num: "01",
+      icon: "assets/icons/ch-01.png",
       title: "Visual Styles",
       viTitle: "Phong cách Thị giác & Bề mặt",
       accent: "#8b5cf6",
@@ -18,6 +19,7 @@
     {
       id: "lighting-texture",
       num: "02",
+      icon: "assets/icons/ch-02.png",
       title: "Lighting & Texture",
       viTitle: "Ánh sáng, Độ sâu & Chất liệu",
       accent: "#06b6d4",
@@ -30,6 +32,7 @@
     {
       id: "animation",
       num: "03",
+      icon: "assets/icons/ch-03.png",
       title: "Animation",
       viTitle: "Chuyển động & Vật lý UI",
       accent: "#f59e0b",
@@ -42,6 +45,7 @@
     {
       id: "mouse-interactions",
       num: "04",
+      icon: "assets/icons/ch-04.png",
       title: "Mouse Interactions",
       viTitle: "Tương tác Con trỏ & Vi phản hồi",
       accent: "#ec4899",
@@ -54,6 +58,7 @@
     {
       id: "scrolling",
       num: "05",
+      icon: "assets/icons/ch-05.png",
       title: "Scrolling",
       viTitle: "Nhịp cuộn & Kể chuyện theo Cuộn",
       accent: "#10b981",
@@ -66,6 +71,7 @@
     {
       id: "typography",
       num: "06",
+      icon: "assets/icons/ch-06.png",
       title: "Typography",
       viTitle: "Kiểu chữ Động & Hiệu ứng Chữ",
       accent: "#6366f1",
@@ -78,6 +84,7 @@
     {
       id: "layout",
       num: "07",
+      icon: "assets/icons/ch-07.png",
       title: "Layout",
       viTitle: "Kiến trúc Bố cục & Khung chứa",
       accent: "#3b82f6",
@@ -90,6 +97,7 @@
     {
       id: "ux-patterns",
       num: "08",
+      icon: "assets/icons/ch-08.png",
       title: "UX Patterns",
       viTitle: "Mẫu Tương tác & Tâm lý học Trải nghiệm",
       accent: "#f97316",
@@ -127,6 +135,7 @@
       "Mọi hiệu ứng Motion (Ch.3–6) đều có ngưỡng thời gian (ms), easing curve và phương án prefers-reduced-motion.",
       "Overlay (Bottom Sheet, Drawer, Lightbox, Command Palette) dùng native <dialog> / Top Layer và hỗ trợ phím Esc.",
       "Tương tác chuột (Ch.4) luôn có fallback rõ ràng cho Keyboard (:focus-visible) và Touch."
-    ]
+    ],
+    designManifesto: "Toàn bộ website này áp dụng nguyên tắc Style #20 (Liquid Glass): nền quang học khúc xạ ánh sáng, viền Specular 2 trục (trên-trái sáng sắc, dưới-phải nhuốm sắc chương), thanh capsule nổi lơ lửng và lớp sáng phản chiếu bám con trỏ không cản trở khả năng đọc hay điều hướng bàn phím."
   };
 })();
